@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" viewBox="0 0 360 184" role="img" aria-labelledby="title description" shape-rendering="crispEdges">
   <title id="title">Abdullah AbuTaleb’s Pixel Studio</title>
-  <desc id="description">Amber-lit pixel room with a sleeping cat and a coffee mug. Amman at refresh: 2026-12-03 18:12 +03. Partly cloudy night as of 18:00.</desc>
+  <desc id="description">Amber-lit pixel room with a sleeping cat and a coffee mug. Amman at refresh: 2026-12-03 18:14 +03. Partly cloudy night as of 18:00. Language shelf: Python, CSS, JavaScript.</desc>
   <style>
 #stars-0{animation:stars-0 9s steps(1,end) 0s infinite}@keyframes stars-0{0%{transform:translate(0px,0px);opacity:0.82}25%{transform:translate(0px,0px);opacity:0.5}50%{transform:translate(1px,0px);opacity:0.64}75%{transform:translate(0px,0px);opacity:0.9}100%{transform:translate(0px,0px);opacity:0.82}}
 #stars-1{animation:stars-1 9s steps(1,end) -2s infinite}@keyframes stars-1{0%{transform:translate(0px,0px);opacity:0.82}25%{transform:translate(0px,0px);opacity:0.5}50%{transform:translate(1px,0px);opacity:0.64}75%{transform:translate(0px,0px);opacity:0.9}100%{transform:translate(0px,0px);opacity:0.82}}
@@ -132,7 +132,7 @@
     <path fill="#724938" d="M310 25h1v1h-1zM310 41h1v1h-1zM302 33h1v1h-1zM318 33h1v1h-1z"/>
     <path fill="#d0b18c" d="M106 32h147v1h-147z"/>
   </g>
-  <g><title>Amman · 18:12 at refresh</title><path fill="#392a3e" d="M310 33h1v1h-1zM310 34h1v1h-1zM310 35h1v1h-1zM309 36h1v1h-1zM309 37h1v1h-1zM309 38h1v1h-1z"/><path fill="#392a3e" d="M310 33h1v1h-1zM311 33h1v1h-1zM312 33h1v1h-1zM313 32h1v1h-1zM314 32h1v1h-1zM315 32h1v1h-1zM316 31h1v1h-1zM317 31h1v1h-1zM318 31h1v1h-1z"/><path fill="#e9a565" d="M309 33h1v1h-1zM310 32h1v1h-1zM310 33h1v1h-1zM310 34h1v1h-1zM311 33h1v1h-1z"/></g>
+  <g><title>Amman · 18:14 at refresh</title><path fill="#392a3e" d="M310 33h1v1h-1zM310 34h1v1h-1zM310 35h1v1h-1zM309 36h1v1h-1zM309 37h1v1h-1zM309 38h1v1h-1z"/><path fill="#392a3e" d="M310 33h1v1h-1zM311 33h1v1h-1zM312 33h1v1h-1zM313 33h1v1h-1zM314 33h1v1h-1zM315 32h1v1h-1zM316 32h1v1h-1zM317 32h1v1h-1zM318 32h1v1h-1z"/><path fill="#e9a565" d="M309 33h1v1h-1zM310 32h1v1h-1zM310 33h1v1h-1zM310 34h1v1h-1zM311 33h1v1h-1z"/></g>
   <path fill="#3e313e" d="M111 103h83v1h-83z"/>
   <g id="shelves">
     <path fill="#93664f" d="M275 76h73v1h-73zM275 108h73v1h-73z"/>
@@ -140,7 +140,7 @@
     <path fill="#4a3136" d="M275 79h73v2h-73zM275 111h73v2h-73zM281 81h3v4h-3zM281 113h3v4h-3zM339 81h3v4h-3zM339 113h3v4h-3z"/>
     <path fill="#19182a" d="M276 81h1v1h-1zM276 113h1v1h-1zM278 81h3v1h-3zM278 113h3v1h-3zM284 81h16v1h-16zM284 113h16v1h-16zM301 81h22v1h-22zM301 113h22v1h-22zM324 81h15v1h-15zM324 113h15v1h-15zM342 81h4v1h-4zM342 113h4v1h-4zM347 81h1v1h-1zM347 113h1v1h-1z"/>
   </g>
-  
+  <g><title>Python, CSS, JavaScript</title><rect x="277" y="54" width="21" height="22" fill="#121522"/><rect x="278" y="53" width="18" height="23" fill="#546b99"/><rect x="278" y="54" width="17" height="2" fill="#9ba4c7"/><rect x="278" y="72" width="17" height="2" fill="#8393bc"/><rect x="295" y="55" width="2" height="21" fill="#3d4269"/><path fill="#f8dfaa" d="M280 60h2v2h-2zM282 60h2v2h-2zM280 62h2v2h-2zM284 62h2v2h-2zM280 64h2v2h-2zM282 64h2v2h-2zM280 66h2v2h-2zM280 68h2v2h-2zM288 60h2v2h-2zM292 60h2v2h-2zM288 62h2v2h-2zM292 62h2v2h-2zM290 64h2v2h-2zM290 66h2v2h-2zM290 68h2v2h-2z"/><rect x="298" y="59" width="14" height="17" fill="#121522"/><rect x="299" y="58" width="11" height="18" fill="#685077"/><rect x="299" y="59" width="10" height="2" fill="#ac89a8"/><rect x="299" y="72" width="10" height="2" fill="#9a7494"/><rect x="309" y="60" width="2" height="16" fill="#463653"/><path fill="#f8dfaa" d="M300 65h1v1h-1zM301 65h1v1h-1zM299 66h1v1h-1zM299 67h1v1h-1zM299 68h1v1h-1zM300 69h1v1h-1zM301 69h1v1h-1zM304 65h1v1h-1zM305 65h1v1h-1zM303 66h1v1h-1zM304 67h1v1h-1zM305 68h1v1h-1zM303 69h1v1h-1zM304 69h1v1h-1zM308 65h1v1h-1zM309 65h1v1h-1zM307 66h1v1h-1zM308 67h1v1h-1zM309 68h1v1h-1zM307 69h1v1h-1zM308 69h1v1h-1z"/><rect x="311" y="62" width="11" height="14" fill="#121522"/><rect x="312" y="61" width="8" height="15" fill="#795747"/><rect x="312" y="62" width="7" height="2" fill="#bc9070"/><rect x="312" y="72" width="7" height="2" fill="#ac7a62"/><rect x="319" y="63" width="2" height="13" fill="#543b3b"/><path fill="#f8dfaa" d="M315 68h1v1h-1zM315 69h1v1h-1zM315 70h1v1h-1zM313 71h1v1h-1zM315 71h1v1h-1zM314 72h1v1h-1zM318 68h1v1h-1zM319 68h1v1h-1zM317 69h1v1h-1zM318 70h1v1h-1zM319 71h1v1h-1zM317 72h1v1h-1zM318 72h1v1h-1z"/></g>
   <g id="shelf-props">
     <path fill="#60917a" d="M330 60h6v1h-6zM330 61h5v2h-5zM329 63h5v1h-5zM329 64h3v1h-3zM328 65h2v2h-2zM327 67h3v1h-3z"/>
     <path fill="#46766a" d="M317 62h4v1h-4zM318 63h5v1h-5zM319 64h5v1h-5zM320 65h5v1h-5zM321 66h5v2h-5zM323 68h4v1h-4z"/>

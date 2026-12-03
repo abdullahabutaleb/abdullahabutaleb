@@ -127,10 +127,9 @@ def fetch_github(get=get_json):
     language_bytes = Counter()
     for repo in public_repositories(get):
         path = f"{GITHUB}/repos/{LOGIN}/{quote(repo['name'], safe='')}"
-        query = urlencode({"sha": repo["default_branch"], "author": LOGIN, "per_page": 2})
         try:
             sizes = get(f"{path}/languages")
-            rows = get(f"{path}/commits?{query}")
+            recent = public_commits(path, repo["default_branch"], get)
         except HTTPError as error:
             if error.code == 404:
                 # The repository may have become private after the public listing.
@@ -138,23 +137,41 @@ def fetch_github(get=get_json):
             if error.code != 409:  # GitHub reports an empty Git repository as a conflict.
                 raise
             continue
-        if not isinstance(sizes, dict) or not isinstance(rows, list):
+        if not isinstance(sizes, dict):
             raise ValueError("invalid GitHub repository data")
         for name, count in sizes.items():
             if isinstance(name, str) and name.strip() and type(count) is int and count > 0:
                 language_bytes[name] += count
-        for row in rows:
-            author = row.get("author")
-            if author and author["login"].casefold() != LOGIN:
-                continue
-            commit = parse_commit({
-                "sha": row["sha"], "message": row["commit"]["message"],
-                "committed_at": row["commit"]["committer"]["date"],
-            })
+        for commit in recent:
             commits[commit.sha] = commit
     latest = sorted(commits.values(), key=lambda item: (item.committed_at, item.sha), reverse=True)
     languages = sorted(language_bytes, key=lambda name: (-language_bytes[name], name.casefold()))
     return tuple(latest[:2]), tuple(languages[:3])
+
+
+def public_commits(path, branch, get):
+    found = []
+    page = 1
+    while len(found) < 2:
+        query = urlencode({"sha": branch, "per_page": 100, "page": page})
+        rows = get(f"{path}/commits?{query}")
+        if not isinstance(rows, list):
+            raise ValueError("invalid GitHub commit list")
+        # The author query can omit commits even when GitHub identifies their author.
+        for row in rows:
+            author = row.get("author") or {}
+            if author.get("login", "").casefold() != LOGIN:
+                continue
+            found.append(parse_commit({
+                "sha": row["sha"], "message": row["commit"]["message"],
+                "committed_at": row["commit"]["committer"]["date"],
+            }))
+            if len(found) == 2:
+                break
+        if len(rows) < 100:
+            break
+        page += 1
+    return found
 
 
 def collect(now=None, get=get_json):

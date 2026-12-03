@@ -61,7 +61,7 @@ class PublicDataTests(unittest.TestCase):
                 return {"CSS": 40, "Python": 20, "invalid": -7} if slug == "one" else {
                     "Python": 40, "JavaScript": 15, "Go": 1,
                 }
-            self.assertEqual(parse_qs(parts.query), {"sha": ["main"], "author": [LOGIN], "per_page": ["2"]})
+            self.assertEqual(parse_qs(parts.query), {"sha": ["main"], "per_page": ["100"], "page": ["1"]})
             if slug in ("gone", "empty"):
                 raise HTTPError(url, 404 if slug == "gone" else 409, "test", {}, None)
             return [github_commit(latest), github_commit(foreign, author="somebody-else")] if slug == "one" else [
@@ -90,8 +90,17 @@ class PublicDataTests(unittest.TestCase):
 
     def test_invalid_payload_never_publishes_unverified_commit(self):
         get = Mock(side_effect=[{"current": {"time": "2026-12-03T17:45", "weather_code": 2, "is_day": 0}},
-                                [repository("one")], {"Python": 123}, [{"sha": "x"}]])
+                                [repository("one")], {"Python": 123}, [{"sha": "x", "author": {"login": LOGIN}}]])
         self.assertFalse(collect(SAMPLE.refreshed_at, get).commits)
+
+    def test_reads_past_other_authors_to_find_account_commits(self):
+        latest, previous = SAMPLE.commits
+        unrelated = github_commit(latest, author="somebody-else")
+        get = Mock(side_effect=[[repository("one")], {"Python": 10}, [unrelated] * 100,
+                                [github_commit(latest) | {"author": None},
+                                 github_commit(latest), github_commit(previous)]])
+        self.assertEqual(fetch_github(get), (SAMPLE.commits, ("Python",)))
+        self.assertIn("page=2", get.call_args.args[0])
 
 
 class ArtworkTests(unittest.TestCase):

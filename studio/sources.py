@@ -4,6 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -48,9 +49,22 @@ class Snapshot:
 
 
 def get_json(url):
+    token = os.getenv("STUDIO_GITHUB_TOKEN") if url.startswith(f"{GITHUB}/") else None
+    try:
+        return read_json(url, token)
+    except HTTPError as error:
+        if not token or error.code not in (401, 403, 404, 429):
+            raise
+        error.close()
+        return read_json(url, None)
+
+
+def read_json(url, token):
     request = Request(url, headers={
         "Accept": "application/json", "User-Agent": "Amber-Lamplight-Profile/1.0",
     })
+    if token:
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     for attempt in range(2):
         try:
             with urlopen(request, timeout=8) as response:
@@ -155,7 +169,8 @@ def collect(now=None, get=get_json):
     try:
         commits, languages = fetch_github(get)
     except SOURCE_ERRORS as error:
-        print(f"GitHub unavailable ({type(error).__name__}); omitting unverified activity.", file=sys.stderr)
+        detail = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+        print(f"GitHub unavailable ({detail}); omitting unverified activity.", file=sys.stderr)
         commits, languages = (), ()
     return Snapshot(refreshed_at, weather, commits, languages)
 

@@ -15,7 +15,7 @@ Open `build/room.svg` in a browser. The sample uses public StudyMate AI commits,
 
 ## Refresh and publishing
 
-The workflow is prepared for the public `abdullahabutaleb/abdullahabutaleb` profile repository. Publish and enable it only after approval. Once enabled on the default branch, run **Refresh Amber Lamplight** manually for the initial image. The run creates `studio-assets` if needed and writes only `room.svg` there. Later runs update that branch every 20 minutes and skip identical output. GitHub’s built-in workflow token writes the image. The public reads use no token or API key.
+The workflow runs in the public `abdullahabutaleb/abdullahabutaleb` profile repository. Run **Refresh Amber Lamplight** manually to refresh on demand. It creates `studio-assets` if needed and writes only `room.svg` there. Scheduled runs update that branch every 20 minutes and skip identical output. GitHub’s built-in workflow token writes the image and authenticates public GitHub reads to avoid shared IP rate limits. No personal token or external API key is required.
 
 The window uses [Open-Meteo](https://open-meteo.com/) model data for a noncommercial profile. It follows Open-Meteo’s day/night flag and weather codes. The analog clock shows the `Asia/Amman` time recorded at refresh. A delayed run or GitHub image cache can make the display lag. GitHub may also disable a scheduled workflow after 60 days of repository inactivity.
 

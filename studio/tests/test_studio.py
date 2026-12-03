@@ -1,15 +1,16 @@
 from datetime import datetime, timedelta
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from studio.generate import write_svg
 from studio.room import LOOP_SECONDS, caption, render
-from studio.sources import AMMAN, LOGIN, WEATHER, Commit, Snapshot, Weather, collect, fetch_github, load_snapshot
+from studio.sources import AMMAN, GITHUB, LOGIN, WEATHER, Commit, Snapshot, Weather, collect, fetch_github, get_json, load_snapshot
 
 
 SAMPLE = load_snapshot(Path(__file__).resolve().parents[1] / "preview-snapshot.json")
@@ -28,6 +29,20 @@ def github_commit(commit, *, author=LOGIN):
 
 
 class PublicDataTests(unittest.TestCase):
+    def test_builtin_token_is_scoped_and_anonymous_fallback_is_available(self):
+        def reply(request, timeout):
+            if "Authorization" in request.unredirected_hdrs:
+                self.assertEqual(request.host, "api.github.com")
+                self.assertNotIn("Authorization", request.headers)
+                raise HTTPError(request.full_url, 403, "test", {}, BytesIO())
+            return BytesIO(b"{}")
+
+        with patch.dict("os.environ", {"STUDIO_GITHUB_TOKEN": "test-fixture"}), \
+                patch("studio.sources.urlopen", side_effect=reply) as opener:
+            self.assertEqual(get_json(f"{GITHUB}/users/{LOGIN}/repos"), {})
+            self.assertEqual(get_json(WEATHER), {})
+            self.assertEqual(opener.call_count, 3)
+
     def test_public_sources_filter_merge_rank_and_paginate(self):
         ignored = [repository("private", private=True), repository("fork", fork=True),
                    repository(LOGIN), repository("another-owner", owner="somebody-else")]

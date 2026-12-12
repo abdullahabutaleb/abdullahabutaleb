@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" viewBox="0 0 360 184" role="img" aria-labelledby="title description" shape-rendering="crispEdges">
   <title id="title">Abdullah AbuTaleb’s Pixel Studio</title>
-  <desc id="description">Amber-lit pixel room with a sleeping cat and a coffee mug. Amman at refresh: 2026-12-11 10:59 +03. Clear day as of 10:45. Recent public commits: PUBLISH (84005a7), CHAT LOG (08878f6). Language shelf: JavaScript, Python, CSS.</desc>
+  <desc id="description">Amber-lit pixel room with a sleeping cat and a coffee mug. Amman at refresh: 2026-12-12 04:22 +03. Clear night as of 04:15. Recent public commits: PUBLISH (84005a7), CHAT LOG (08878f6). Language shelf: JavaScript, Python, CSS.</desc>
   <style>
+#stars-0{animation:stars-0 9s steps(1,end) 0s infinite}@keyframes stars-0{0%{transform:translate(0px,0px);opacity:0.82}25%{transform:translate(0px,0px);opacity:0.5}50%{transform:translate(1px,0px);opacity:0.64}75%{transform:translate(0px,0px);opacity:0.9}100%{transform:translate(0px,0px);opacity:0.82}}
+#stars-1{animation:stars-1 9s steps(1,end) -2s infinite}@keyframes stars-1{0%{transform:translate(0px,0px);opacity:0.82}25%{transform:translate(0px,0px);opacity:0.5}50%{transform:translate(1px,0px);opacity:0.64}75%{transform:translate(0px,0px);opacity:0.9}100%{transform:translate(0px,0px);opacity:0.82}}
 #commit-latest{animation:commit-latest 18s linear 0s infinite}@keyframes commit-latest{0%{transform:translate(0px,0px);opacity:1}43%{transform:translate(0px,0px);opacity:1}48%{transform:translate(0px,-2px);opacity:0}91%{transform:translate(0px,2px);opacity:0}96%{transform:translate(0px,0px);opacity:1}100%{transform:translate(0px,0px);opacity:1}}
 #commit-previous{animation:commit-previous 18s linear 0s infinite}@keyframes commit-previous{0%{transform:translate(0px,2px);opacity:0}48%{transform:translate(0px,2px);opacity:0}53%{transform:translate(0px,0px);opacity:1}86%{transform:translate(0px,0px);opacity:1}91%{transform:translate(0px,-2px);opacity:0}100%{transform:translate(0px,2px);opacity:0}}
 #breath-high{animation:breath-high 4.5s steps(1,end) 0s infinite}@keyframes breath-high{0%{transform:translate(0px,0px);opacity:1}32%{transform:translate(0px,0px);opacity:0}74%{transform:translate(0px,0px);opacity:1}100%{transform:translate(0px,0px);opacity:1}}
@@ -113,7 +115,7 @@
     <path fill="#66526a" d="M18 24h82v1h-82z"/>
     <path fill="#19182a" d="M104 25h3v70h-3zM18 95h6v3h-6zM25 95h22v3h-22zM48 95h22v3h-22zM71 95h22v3h-22zM94 95h13v3h-13z"/>
   </g>
-  <g clip-path="url(#window-clip)"><rect x="22" y="29" width="75" height="15" fill="#3a4c73"/><rect x="22" y="44" width="75" height="15" fill="#4b6086"/><rect x="22" y="59" width="75" height="15" fill="#597093"/><rect x="22" y="74" width="75" height="15" fill="#767c9e"/><path fill="#ebc999" d="M74 35h8v2h3v3h2v7h-2v3h-3v2h-8v-2h-3v-3h-2v-7h2v-3h3z"/><use href="#distant-houses-sprite"/></g>
+  <g clip-path="url(#window-clip)"><use href="#window-sky-sprite"/><use href="#moon-sprite"/><g id="stars-0" transform="translate(0 0)" opacity="0.82"><path fill="#aeb0a5" d="M28 35h1v1h-1zM49 34h1v1h-1zM65 55h1v1h-1zM86 32h1v1h-1zM31 56h1v1h-1zM45 58h1v1h-1z"/></g><g id="stars-1" transform="translate(0 0)" opacity="0.82"><path fill="#aeb0a5" d="M40 45h1v1h-1zM57 36h1v1h-1zM91 50h1v1h-1zM87 66h1v1h-1zM70 32h1v1h-1z"/></g><use href="#distant-houses-sprite"/></g>
   <g id="weather-window">
     <path fill="#66526a" d="M57 28h1v32h-1zM57 64h1v26h-1zM21 60h77v1h-77z"/>
     <path fill="#121522" d="M58 29h3v31h-3zM58 64h3v25h-3zM22 61h75v3h-75zM57 90h4v1h-4z"/>
@@ -131,7 +133,7 @@
     <path fill="#724938" d="M310 25h1v1h-1zM310 41h1v1h-1zM302 33h1v1h-1zM318 33h1v1h-1z"/>
     <path fill="#d0b18c" d="M106 32h147v1h-147z"/>
   </g>
-  <g><title>Amman · 10:59 at refresh</title><path fill="#392a3e" d="M310 33h1v1h-1zM309 32h1v1h-1zM308 31h1v1h-1zM308 30h1v1h-1zM307 29h1v1h-1z"/><path fill="#392a3e" d="M310 33h1v1h-1zM310 32h1v1h-1zM310 31h1v1h-1zM310 30h1v1h-1zM310 29h1v1h-1zM309 28h1v1h-1zM309 27h1v1h-1zM309 26h1v1h-1zM309 25h1v1h-1z"/><path fill="#e9a565" d="M309 33h1v1h-1zM310 32h1v1h-1zM310 33h1v1h-1zM310 34h1v1h-1zM311 33h1v1h-1z"/></g>
+  <g><title>Amman · 04:22 at refresh</title><path fill="#392a3e" d="M310 33h1v1h-1zM311 34h1v1h-1zM312 35h1v1h-1zM313 35h1v1h-1zM314 36h1v1h-1z"/><path fill="#392a3e" d="M310 33h1v1h-1zM311 34h1v1h-1zM312 35h1v1h-1zM313 35h1v1h-1zM314 36h1v1h-1zM315 37h1v1h-1zM316 38h1v1h-1z"/><path fill="#e9a565" d="M309 33h1v1h-1zM310 32h1v1h-1zM310 33h1v1h-1zM310 34h1v1h-1zM311 33h1v1h-1z"/></g>
   <path fill="#3e313e" d="M111 103h83v1h-83z"/>
   <g id="shelves">
     <path fill="#93664f" d="M275 76h73v1h-73zM275 108h73v1h-73z"/>
